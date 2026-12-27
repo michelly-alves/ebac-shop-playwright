@@ -282,7 +282,7 @@ Cada bug tem um teste `@bug` que anexa a evidência (screenshot e medição) e v
 - **ESLint** com `eslint-plugin-playwright` e duas regras com informação de tipos do `typescript-eslint` (`no-floating-promises` e `await-thenable`), com `--max-warnings 0`. Um `await` omitido em uma ação de Page Object faz o teste prosseguir antes do término da ação, e apenas a regra com informação de tipos (`no-floating-promises`) detecta esse caso.
 - **Prettier** e **tsc** em modo strict.
 - **GitHub Actions** ([ci.yml](.github/workflows/ci.yml)): em cada PR e a cada push na `main`, são executados lint, verificação de formatação, typecheck e o smoke (compra, login e cadastro) nos três navegadores; o merge de um PR não repete o smoke, já executado no próprio PR. A suíte completa é executada sob demanda, porque cria cerca de 16 pedidos e 14 contas reais (22 sem a conta existente configurada), e o relatório da execução na `main` é publicado no GitHub Pages. Apenas uma execução E2E por vez acessa a loja, e as demais aguardam em fila (`concurrency` com `queue: max`). A conta existente dos testes de leitura vem dos *secrets* `LOJA_USER` e `LOJA_PASSWORD`.
-- **O CI revelou problemas que a máquina local ocultava:** 3 testes passavam no Windows e falhavam no Linux. Dois verificavam o texto da validação nativa, que varia conforme o idioma; o terceiro clicava no tamanho antes da inicialização do plugin de variações. Os três foram corrigidos.
+- **Execução em Linux no CI:** expõe diferenças que a máquina local (Windows) não mostra, como o texto da validação nativa, que varia com o idioma do sistema, e a inicialização mais lenta do plugin de variações; por isso, os testes não dependem desse texto e aguardam a inicialização do plugin.
 
 ## Evidências
 

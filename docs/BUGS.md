@@ -188,7 +188,7 @@ Detalhamento dos 13 bugs resumidos no [README](../README.md#bugs-encontrados). C
 
 ## Observações (não classificadas como bug)
 
-- **Instabilidade do servidor:** respostas 502 (nginx) intermitentes, em requisições GET e POST, retornadas em menos de 1 s. Não se trata de timeout; o comportamento sugere saturação do pool de processos do PHP. Na segunda execução completa de 26/12 no CI, 11 das 18 respostas 5xx ocorreram no POST que adiciona o produto ao carrinho, que é o primeiro ponto a consultar nos logs do PHP.
+- **Instabilidade do servidor:** respostas 502 (nginx) intermitentes, em requisições GET e POST, retornadas em até cerca de 1 s. Não se trata de timeout; o comportamento sugere saturação do pool de processos do PHP. Nas três execuções completas de 27/12, as 39 respostas 502 se distribuíram por páginas, formulários, AJAX e APIs, sem concentração em um endereço: o problema é de capacidade do servidor, e não de uma funcionalidade.
 - **Enumeração de contas:** o login e a página "Senha perdida" respondem de forma diferente para e-mails com e sem conta, o que permite a qualquer pessoa descobrir quem é cliente. São as mensagens padrão do WordPress (login) e do WooCommerce (senha perdida); uma mensagem única elimina a exposição.
 - **Acessibilidade:** a caixa de seleção "Remember me" não possui `<label>`, o seletor de categoria da busca, no cabeçalho, não tem nome acessível, e as abas do produto e da página inicial têm marcação ARIA inválida. O link "Limpar" é anunciado em inglês ("Clear options"). Na página inicial, o botão que abre a busca é apenas um ícone, sem nome acessível, e os 5 banners e as imagens dos posts do blog são links cuja imagem tem `alt` vazio: o leitor de tela não informa o destino. Os banners, além disso, apontam para `#` e não levam a nenhuma página.
 
@@ -207,4 +207,4 @@ Detalhamento dos 13 bugs resumidos no [README](../README.md#bugs-encontrados). C
 | *Flaky* com `@bug` | A repetição não reproduziu o bug. Se a primeira tentativa falhou só pelo servidor (erro "Ambiente: …", sem a asserção do bug), o bug foi corrigido; se ela também falhou na asserção do bug, o bug é intermitente ou a instabilidade afetou a verificação, e vale executar de novo |
 | *Flaky* | Falhou e passou na repetição. A anotação `ambiente` indica se a causa foi o servidor |
 | Anotação `possível bug` | A aplicação respondeu com 500 ou outro 5xx que não vem do nginx, mesmo que o teste tenha passado: deve ser investigado como defeito |
-| Vermelho sem `@bug` | Regressão, exceto quando todas as tentativas têm a anotação `ambiente` e o screenshot mostra "502 Bad Gateway": nesse caso, o servidor interrompeu o teste antes da verificação |
+| Vermelho sem `@bug` | Regressão, exceto quando todas as tentativas terminam com o erro "Ambiente: …": nesse caso, o servidor interrompeu o teste antes da verificação, e o anexo `respostas-5xx.txt` indica a requisição atingida |
