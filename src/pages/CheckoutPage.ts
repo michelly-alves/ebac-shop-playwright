@@ -1,5 +1,6 @@
 import { type Locator, type Page, expect } from '@playwright/test';
 import { type Customer } from '../data/customers';
+import { submitPassword } from '../utils/credentials';
 import { loseResponse } from '../utils/network';
 
 export type PaymentMethod = 'Transferência bancária' | 'Cheque' | 'Pagamento na entrega';
@@ -122,8 +123,7 @@ export class CheckoutPage {
   async login(email: string, password: string) {
     await this.loginLink.click();
     await this.loginEmail.fill(email);
-    await this.loginPassword.fill(password);
-    await this.loginButton.click();
+    await submitPassword(this.loginPassword, this.loginButton, password);
     await expect(this.loginLink, 'o checkout deveria recarregar com o cliente autenticado').toBeHidden();
     await this.expectLoaded();
   }

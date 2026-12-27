@@ -2,6 +2,9 @@ import { test, expect } from '../../src/fixtures/test';
 import { uniqueEmail } from '../../src/data/customers';
 import { messages } from '../../src/data/messages';
 
+// O trace grava a senha enviada à página, que no primeiro teste vem do secret LOJA_PASSWORD, e seria publicado no relatório.
+test.use({ trace: 'off' });
+
 test.describe('Login - Minha conta', () => {
   test.beforeEach(async ({ loginPage }) => {
     await loginPage.goto();

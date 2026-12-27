@@ -42,7 +42,7 @@ type Account = { email: string; password: string };
 type Fixtures = Pages & {
   // Uma conta por teste, pois o WooCommerce persiste o carrinho por usuário.
   newCustomer: Account;
-  // Somente para testes que não alteram a conta: com LOJA_USER e LOJA_PASSWORD, é compartilhada entre testes e execuções.
+  // Somente para testes que não alteram a conta: com LOJA_USER e LOJA_PASSWORD, é compartilhada entre testes e execuções, e o arquivo de teste que digita a senha desliga o trace.
   existingAccount: Account;
   guestPage: Page;
   // Usam os cookies da página: o que adicionam aparece na sessão do navegador, logada ou não.

@@ -64,7 +64,7 @@ Nenhuma configuração é necessária. Opcionalmente, no arquivo `.env` (modelo 
 | `npm run report` | Relatório HTML da última execução |
 | `npm run lint` / `format` / `typecheck` | Qualidade de código |
 
-O vídeo e o *trace* são mantidos apenas nos testes que falham. Com `VIDEO=on npm test`, o vídeo é mantido em todos (no PowerShell: `$env:VIDEO='on'; npm test`).
+O vídeo e o *trace* são mantidos apenas nos testes que falham. Os testes de login são executados sem *trace*, e os formulários de login recebem a senha sem exibi-la nos passos, para que a senha de `LOJA_PASSWORD` não chegue ao relatório público. Com `VIDEO=on npm test`, o vídeo é mantido em todos (no PowerShell: `$env:VIDEO='on'; npm test`).
 
 ## Estrutura do projeto
 
@@ -79,7 +79,7 @@ O vídeo e o *trace* são mantidos apenas nos testes que falham. Com `VIDEO=on n
 │   ├── flows/purchase.ts       # etapas reutilizadas como pré-condição
 │   ├── fixtures/               # Page Objects, clientes de API, contas de teste, produto da vitrine, monitor de rede; matcher toHaveCents
 │   ├── data/                   # mensagens da aplicação, produtos, geração de clientes
-│   └── utils/                  # centavos, espera de layout, evidências, caixa de e-mail temporária, links, 502 simulado
+│   └── utils/                  # centavos, envio de senha, espera de layout, evidências, caixa de e-mail temporária, links, 502 simulado
 └── tests/                      # cada bug fica no spec da área afetada, com a tag @bug
     ├── auth/                   # login, cadastro e recuperação de senha
     ├── account/                # Minha conta: dados, senha e endereços

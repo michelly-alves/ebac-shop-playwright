@@ -1,4 +1,5 @@
 import { type Locator, type Page, expect } from '@playwright/test';
+import { submitPassword } from '../utils/credentials';
 
 export class LoginPage {
   readonly page: Page;
@@ -24,8 +25,7 @@ export class LoginPage {
 
   async login(username: string, password: string) {
     await this.usernameInput.fill(username);
-    await this.passwordInput.fill(password);
-    await this.loginButton.click();
+    await submitPassword(this.passwordInput, this.loginButton, password);
   }
 
   async expectError(message: string) {
