@@ -5,8 +5,11 @@ export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  // Repete toda falha, exceto a que se resume às asserções "BUG-xx": nesse caso, o bug se reproduziu.
-  retries: [{ count: 1, condition: /^(?!(?:Error: )?BUG-\d+[a-z]?:)/ }],
+  // Repete toda falha, exceto a que se resume às asserções "BUG-xx" (o bug se reproduziu); a falha do servidor ("Ambiente: …") tem uma repetição a mais.
+  retries: [
+    { count: 1, condition: /^(?!(?:Error: )?BUG-\d+[a-z]?:)/ },
+    { count: 2, condition: /^(?:Error: )?Ambiente:/ },
+  ],
   // Com 3 workers, as respostas 502 do servidor tornaram-se frequentes.
   workers: 2,
   // Servidor lento: na exploração, o mesmo login levou entre 0,4 s e mais de 30 s.

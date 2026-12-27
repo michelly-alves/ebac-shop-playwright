@@ -177,7 +177,7 @@ export const test = base.extend<Fixtures, WorkerFixtures>({
       if (slowResponses.length) {
         await testInfo.attach('respostas-lentas.txt', { body: slowResponses.join('\n'), contentType: 'text/plain' });
       }
-      // Sem este erro, a regra de retries do playwright.config.ts não repetiria um teste de bug atingido pelo ambiente.
+      // Sem este erro, as regras de retries do playwright.config.ts não dariam a repetição extra da falha de ambiente nem repetiriam o teste de bug atingido por ela.
       if (environment.length && testInfo.status !== testInfo.expectedStatus) {
         throw new Error(`Ambiente: ${environment.join('; ')}`);
       }

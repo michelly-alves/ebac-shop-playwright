@@ -2,7 +2,7 @@
 
 Detalhamento dos 13 bugs resumidos no [README](../README.md#bugs-encontrados). Cada bug tem um teste `@bug` que anexa a evidência (screenshot e medição) e verifica o comportamento esperado; `npm run test:bugs` executa todos. Ambiente: https://lojaebac.ebaconline.art.br, viewport de 1280×720. Em 26/12, os 13 bugs se reproduziram no Chromium 161 (CI, Linux), no Firefox 162 e no WebKit 27.2 (Windows).
 
-**Onde ver as evidências:** o link "ver no relatório" de cada bug abre o [relatório da suíte completa](https://michelly-alves.github.io/ebac-shop-playwright/) filtrado pelo ID, sem necessidade de instalar nada. Ao clicar no teste, a seção de anexos, no fim da página, traz o screenshot, as medições, o vídeo e o *trace*. Se uma tentativa foi interrompida por um 502 do servidor, a evidência está na aba da outra ("Run" ou "Retry #1").
+**Onde ver as evidências:** o link "ver no relatório" de cada bug abre o [relatório da suíte completa](https://michelly-alves.github.io/ebac-shop-playwright/) filtrado pelo ID, sem necessidade de instalar nada. Ao clicar no teste, a seção de anexos, no fim da página, traz o screenshot, as medições, o vídeo e o *trace*. Se uma tentativa foi interrompida por um 502 do servidor, a evidência está na aba de outra tentativa ("Run", "Retry #1" ou "Retry #2").
 
 ## BUG-01: Primeiro clique em "Register" é ignorado
 
@@ -204,7 +204,7 @@ Detalhamento dos 13 bugs resumidos no [README](../README.md#bugs-encontrados). C
 | Verde | Comportamento correto verificado |
 | Vermelho com `@bug` | O bug continua presente. A mensagem de erro começa com o ID ("BUG-07: …"), e os anexos trazem a evidência. Se a mensagem não começar com o ID e houver a anotação `ambiente`, aquela tentativa falhou por instabilidade do servidor. Sem interferência do servidor, não há repetição |
 | Verde com `@bug` | O bug foi corrigido: basta remover a tag |
-| *Flaky* com `@bug` | A repetição não reproduziu o bug. Se a primeira tentativa falhou só pelo servidor (erro "Ambiente: …", sem a asserção do bug), o bug foi corrigido; se ela também falhou na asserção do bug, o bug é intermitente ou a instabilidade afetou a verificação, e vale executar de novo |
+| *Flaky* com `@bug` | A repetição não reproduziu o bug. Se as tentativas anteriores falharam só pelo servidor (erro "Ambiente: …", sem a asserção do bug), o bug foi corrigido; se alguma delas também falhou na asserção do bug, o bug é intermitente ou a instabilidade afetou a verificação, e vale executar de novo |
 | *Flaky* | Falhou e passou na repetição. A anotação `ambiente` indica se a causa foi o servidor |
 | Anotação `possível bug` | A aplicação respondeu com 500 ou outro 5xx que não vem do nginx, mesmo que o teste tenha passado: deve ser investigado como defeito |
 | Vermelho sem `@bug` | Regressão, exceto quando todas as tentativas terminam com o erro "Ambiente: …": nesse caso, o servidor interrompeu o teste antes da verificação, e o anexo `respostas-5xx.txt` indica a requisição atingida |
